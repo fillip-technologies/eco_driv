@@ -164,11 +164,6 @@ export default function Navbar({ onBookTestRide }) {
                             <span className="text-[13px] font-bold text-gray-950 truncate group-hover/veh:text-emerald-700 transition-colors">
                               {vehicle.name}
                             </span>
-                            {vehicle.isNew && (
-                              <span className="bg-[#C49A2A] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                                New
-                              </span>
-                            )}
                           </div>
                           <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
                             {vehicle.specs}
@@ -229,11 +224,6 @@ export default function Navbar({ onBookTestRide }) {
                                 <span className="text-[12.5px] font-bold text-gray-950 truncate group-hover/veh:text-emerald-700 transition-colors">
                                   {vehicle.name}
                                 </span>
-                                {vehicle.isNew && (
-                                  <span className="bg-[#C49A2A] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                                    New
-                                  </span>
-                                )}
                               </div>
                               <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
                                 {vehicle.specs}
@@ -271,11 +261,6 @@ export default function Navbar({ onBookTestRide }) {
                                 <span className="text-[12.5px] font-bold text-gray-950 truncate group-hover/veh:text-emerald-700 transition-colors">
                                   {vehicle.name}
                                 </span>
-                                {vehicle.isNew && (
-                                  <span className="bg-[#C49A2A] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                                    New
-                                  </span>
-                                )}
                               </div>
                               <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
                                 {vehicle.specs}
@@ -434,11 +419,6 @@ export default function Navbar({ onBookTestRide }) {
                             <span className="text-[13px] font-bold text-gray-900">
                               {vehicle.name}
                             </span>
-                            {vehicle.isNew && (
-                              <span className="bg-[#C49A2A] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                                New
-                              </span>
-                            )}
                           </div>
                           <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
                             {vehicle.specs}
@@ -499,11 +479,6 @@ export default function Navbar({ onBookTestRide }) {
                                 <span className="text-[13px] font-bold text-gray-900">
                                   {vehicle.name}
                                 </span>
-                                {vehicle.isNew && (
-                                  <span className="bg-[#C49A2A] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                                    New
-                                  </span>
-                                )}
                               </div>
                               <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
                                 {vehicle.specs}
@@ -539,11 +514,6 @@ export default function Navbar({ onBookTestRide }) {
                                 <span className="text-[13px] font-bold text-gray-900">
                                   {vehicle.name}
                                 </span>
-                                {vehicle.isNew && (
-                                  <span className="bg-[#C49A2A] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0">
-                                    New
-                                  </span>
-                                )}
                               </div>
                               <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
                                 {vehicle.specs}

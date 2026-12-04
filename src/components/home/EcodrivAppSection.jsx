@@ -351,7 +351,7 @@ export default function EcodrivAppSection() {
                           <MapPin className="w-5 h-5" />
                         </div>
                         <span className="text-[9px] font-bold text-white bg-black/80 px-2 py-0.5 rounded-full mt-1">
-                          Ecodriv 150
+                          Eco SX
                         </span>
                       </div>
                     </div>

@@ -6,9 +6,11 @@
 import ecoVx from './personal-vehicles/eco-vx'
 import ecoEx from './personal-vehicles/eco-ex'
 import ecoDx from './personal-vehicles/eco-dx'
-import { glide, ecodriv250, ecodriv150 } from './personal-vehicles/placeholder-models'
+import ecoE9 from './personal-vehicles/eco-e9'
+import ecoZx from './personal-vehicles/eco-zx'
+import ecoSx from './personal-vehicles/eco-sx'
 
-export const PERSONAL_VEHICLES = [ecoVx, glide, ecoEx, ecodriv250, ecoDx, ecodriv150]
+export const PERSONAL_VEHICLES = [ecoVx, ecoE9, ecoEx, ecoZx, ecoDx, ecoSx]
 
 export const PERSONAL_VEHICLES_MAP = Object.fromEntries(PERSONAL_VEHICLES.map((v) => [v.id, v]))
 

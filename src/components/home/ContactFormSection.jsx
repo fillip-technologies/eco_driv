@@ -8,7 +8,9 @@ const models = [
   { id: 'ecodriv-eco-vx', label: 'Eco VX' },
   { id: 'ecodriv-eco-ex', label: 'Eco EX' },
   { id: 'ecodriv-eco-dx', label: 'Eco DX' },
-  { id: 'ecodriv-glide', label: 'Ecodriv Glide' },
+  { id: 'ecodriv-eco-e9', label: 'Eco E9' },
+  { id: 'ecodriv-eco-zx', label: 'Eco ZX' },
+  { id: 'ecodriv-eco-sx', label: 'Eco SX' },
 ]
 
 // showQuantity: adds a 'number of vehicles' field for bulk / business enquiries
