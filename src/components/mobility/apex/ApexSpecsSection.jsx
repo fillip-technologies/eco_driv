@@ -14,6 +14,12 @@ import { DEFAULT_VEHICLE } from '../../../data/personalVehiclesData'
 // back to this list to show those tabs again.
 const VISIBLE_TABS = ['performance']
 
+const DEFAULT_QUICK_SPECS = [
+  { value: '170 mm', label: 'Clearance' },
+  { value: '765 mm', label: 'Seat Height' },
+  { value: '111.6 kg', label: 'Kerb Weight' },
+]
+
 function getSpecCategories(vehicle) {
   return [
     {
@@ -21,7 +27,8 @@ function getSpecCategories(vehicle) {
       label: 'Performance',
       icon: Zap,
       description: 'Track-tuned acceleration, high-torque mid-drive motor, and dynamic riding modes.',
-      specs: [
+      // A model can list its own rows in vehicle.specs
+      specs: vehicle.specs || [
         { label: 'Top Speed', value: `${vehicle.topSpeed} km/h`, highlight: true, note: 'Electronically limited for safety' },
         { label: '0 to 40 km/h', value: vehicle.acceleration, highlight: true, note: 'Instant launch acceleration' },
         { label: 'Peak Motor Power', value: vehicle.motorPower, note: 'Mid-drive Permanent Magnet Synch Motor (PMSM)' },
@@ -136,7 +143,8 @@ export default function ApexSpecsSection({ vehicle = DEFAULT_VEHICLE }) {
             Engineered to Excel in <span className="text-[#2B9346]">Every Metric</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-gray-500 font-medium leading-relaxed">
-            From the track-tuned {vehicle.motorPower} mid-drive motor to the aerospace aluminium subframe, explore every precision parameter of {vehicle.name}.
+            {vehicle.specsIntro ||
+              `From the track-tuned ${vehicle.motorPower} mid-drive motor to the aerospace aluminium subframe, explore every precision parameter of ${vehicle.name}.`}
           </p>
         </div>
 
@@ -185,7 +193,7 @@ export default function ApexSpecsSection({ vehicle = DEFAULT_VEHICLE }) {
                   {vehicle.name}
                 </h4>
                 <p className="text-xs text-gray-500 mt-1">
-                  Engineered with central mass distribution for supreme stability.
+                  {vehicle.specsProfileNote || 'Engineered with central mass distribution for supreme stability.'}
                 </p>
               </div>
 
@@ -193,7 +201,7 @@ export default function ApexSpecsSection({ vehicle = DEFAULT_VEHICLE }) {
               <div className="relative my-8 w-full flex items-center justify-center">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#2B9346]/5 to-[#85C440]/5 rounded-full blur-2xl pointer-events-none" />
                 <img
-                  src={scooterProfileImg}
+                  src={vehicle.images?.profile || scooterProfileImg}
                   alt={`${vehicle.name} Technical Profile`}
                   className="w-full max-w-[380px] h-auto object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -202,18 +210,12 @@ export default function ApexSpecsSection({ vehicle = DEFAULT_VEHICLE }) {
 
               {/* Quick Dimension Pill Badges */}
               <div className="w-full grid grid-cols-3 gap-2 pt-4 border-t border-gray-100">
-                <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                  <div className="text-xs font-black text-gray-900">170 mm</div>
-                  <div className="text-[10px] font-mono text-gray-700">Clearance</div>
-                </div>
-                <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                  <div className="text-xs font-black text-gray-900">765 mm</div>
-                  <div className="text-[10px] font-mono text-gray-700">Seat Height</div>
-                </div>
-                <div className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
-                  <div className="text-xs font-black text-gray-900">111.6 kg</div>
-                  <div className="text-[10px] font-mono text-gray-700">Kerb Weight</div>
-                </div>
+                {(vehicle.quickSpecs || DEFAULT_QUICK_SPECS).map((q) => (
+                  <div key={q.label} className="text-center p-2 rounded-xl bg-gray-50 border border-gray-100">
+                    <div className="text-xs font-black text-gray-900">{q.value}</div>
+                    <div className="text-[10px] font-mono text-gray-700">{q.label}</div>
+                  </div>
+                ))}
               </div>
 
             </div>

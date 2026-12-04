@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin, Building2, Store } from 'lucide-react'
 import logoImg from '../../assets/logo2.png'
+import { PERSONAL_VEHICLES, vehicleHref } from '../../data/personalVehiclesData'
 
 export default function Footer({ onBookTestRide }) {
   const currentYear = new Date().getFullYear()
@@ -68,37 +69,16 @@ export default function Footer({ onBookTestRide }) {
               Personal Mobility
             </h5>
             <ul className="space-y-2 text-xs">
-              <li>
-                <Link to="/apex" className="hover:text-black transition-colors flex items-center gap-1.5">
-                  <span>Ecodriv Apex</span>
-                  <span className="bg-[#C49A2A] text-white text-[8px] font-bold px-1 py-0.2 rounded-full leading-none">New</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/glide" className="hover:text-black transition-colors">
-                  Ecodriv Glide
-                </Link>
-              </li>
-              <li>
-                <Link to="/450" className="hover:text-black transition-colors">
-                  Ecodriv 450
-                </Link>
-              </li>
-              <li>
-                <Link to="/250" className="hover:text-black transition-colors">
-                  Ecodriv 250
-                </Link>
-              </li>
-              <li>
-                <Link to="/200" className="hover:text-black transition-colors">
-                  Ecodriv 200
-                </Link>
-              </li>
-              <li>
-                <Link to="/150" className="hover:text-black transition-colors">
-                  Ecodriv 150
-                </Link>
-              </li>
+              {PERSONAL_VEHICLES.map((v) => (
+                <li key={v.id}>
+                  <Link to={vehicleHref(v)} className="hover:text-black transition-colors flex items-center gap-1.5">
+                    <span>{v.name}</span>
+                    {v.isNew && (
+                      <span className="bg-[#C49A2A] text-white text-[8px] font-bold px-1 py-0.2 rounded-full leading-none">New</span>
+                    )}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

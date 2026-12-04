@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer'
 import TestRideModal from './components/home/TestRideModal'
 import Home from './pages/Home'
 import EcodrivApex from './pages/mobility/EcodrivApex'
+import { PERSONAL_VEHICLES, vehicleHref } from './data/personalVehiclesData'
 import EcodrivDelivery from './pages/commercial-mobility/EcodrivDelivery'
 import EcodrivCargo from './pages/commercial-mobility/EcodrivCargo'
 import ContactUs from './pages/ContactUs'
@@ -49,18 +50,13 @@ export default function App() {
         {/* Page Routes */}
         <Routes>
           <Route path="/" element={<Home onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/apex" element={<EcodrivApex modelId="apex" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-apex" element={<Navigate to="/apex" replace />} />
-          <Route path="/glide" element={<EcodrivApex modelId="glide" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-glide" element={<Navigate to="/glide" replace />} />
-          <Route path="/450" element={<EcodrivApex modelId="450" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-450" element={<Navigate to="/450" replace />} />
-          <Route path="/250" element={<EcodrivApex modelId="250" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-250" element={<Navigate to="/250" replace />} />
-          <Route path="/200" element={<EcodrivApex modelId="200" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-200" element={<Navigate to="/200" replace />} />
-          <Route path="/150" element={<EcodrivApex modelId="150" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-150" element={<Navigate to="/150" replace />} />
+          {/* Personal scooters: one page per model in data/personalVehiclesData.js */}
+          {PERSONAL_VEHICLES.flatMap((v) => [
+            <Route key={v.id} path={vehicleHref(v)} element={<EcodrivApex modelId={v.id} onBookTestRide={handleOpenTestRide} />} />,
+            ...[`/ecodriv-${v.slug}`, ...(v.redirectFrom || [])].map((from) => (
+              <Route key={from} path={from} element={<Navigate to={vehicleHref(v)} replace />} />
+            )),
+          ])}
           <Route path="/personal-mobility/:modelId" element={<EcodrivApex onBookTestRide={handleOpenTestRide} />} />
           <Route path="/mobility/:modelId" element={<EcodrivApex onBookTestRide={handleOpenTestRide} />} />
           <Route path="/delivery" element={<EcodrivDelivery modelId="delivery-100" onBookTestRide={handleOpenTestRide} />} />

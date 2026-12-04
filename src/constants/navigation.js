@@ -1,7 +1,7 @@
 export const SCOOTER_MODELS = [
   {
-    id: 'apex',
-    name: 'Ecodriv Apex',
+    id: 'eco-vx',
+    name: 'Eco VX',
     tagline: 'The Pinnacle of Electric Performance',
     badge: 'WARP+',
     badgeColor: 'bg-brand-warp text-white',
@@ -12,16 +12,14 @@ export const SCOOTER_MODELS = [
     description: 'Translucent body panels, Magic Twist regenerative braking, and unmatched throttle response.',
   },
   {
-    id: '450x',
-    name: 'Ecodriv 450X',
-    tagline: 'Precision Engineered for Pure Agility',
-    badge: 'FLAGSHIP',
+    id: 'eco-ex',
+    name: 'Eco EX',
+    tagline: 'Complete Family E-Scooter',
+    badge: 'NEW',
     badgeColor: 'bg-brand-mint text-black font-semibold',
-    topSpeed: '90 km/h',
-    acceleration: '3.3s (0-40)',
-    range: '150 km',
-    price: '₹1,44,999',
-    description: 'Google Maps navigation, AutoHold hill assist, 7-inch TFT dashboard, and dynamic ride modes.',
+    topSpeed: '25 km/h',
+    range: '60–150 km',
+    description: '250 W hub motor, LFP lithium battery with Smart BMS, 3 speed modes, remote lock and reverse mode.',
   },
   {
     id: 'glide',

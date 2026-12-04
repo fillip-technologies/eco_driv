@@ -53,7 +53,7 @@ export default function AboutBannerSection({ onBookTestRide }) {
               
               {/* Primary Button */}
               <Link
-                to="/apex"
+                to="/eco-vx"
                 className="inline-flex items-center gap-2 bg-white text-gray-900 font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-lg hover:bg-gray-100 transition-all hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <span>Explore Our Vehicles</span>

@@ -23,7 +23,7 @@ const milestones = [
     year: '2024',
     icon: Bike,
     title: 'Expanded Product Portfolio',
-    description: 'Launch of Apex 2W and rugged commercial 3W electric platforms.',
+    description: 'Launch of Eco VX 2W and rugged commercial 3W electric platforms.',
   },
   {
     year: '2025',

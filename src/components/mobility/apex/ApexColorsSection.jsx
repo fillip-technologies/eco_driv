@@ -77,7 +77,11 @@ const COLOR_GROUPS = [
 ]
 
 export default function ApexColorsSection({ onBookTestRide, vehicle = DEFAULT_VEHICLE }) {
-  const [selectedColor, setSelectedColor] = useState(COLOR_GROUPS[0].colors[0])
+  const colorGroups = vehicle?.images?.colors || COLOR_GROUPS
+  const allColors = colorGroups.flatMap((g) => g.colors)
+  const [pickedColor, setSelectedColor] = useState(allColors[0])
+  // Falls back to the first colour when the picked one isn't offered on this model
+  const selectedColor = allColors.find((c) => c.id === pickedColor.id) || allColors[0]
   const imageRef = useRef(null)
 
   useEffect(() => {
@@ -132,7 +136,7 @@ export default function ApexColorsSection({ onBookTestRide, vehicle = DEFAULT_VE
 
             {/* Grouped Swatches Pill Container */}
             <div className="flex items-center gap-3 sm:gap-6 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/80 shadow-md max-w-full overflow-x-auto">
-              {COLOR_GROUPS.map((group) => (
+              {colorGroups.map((group) => (
                 <div key={group.groupLabel} className="flex flex-col items-center gap-1.5 shrink-0">
                   
                   {/* Swatches Row */}

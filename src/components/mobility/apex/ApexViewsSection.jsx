@@ -77,8 +77,13 @@ export default function ApexViewsSection({ vehicle = DEFAULT_VEHICLE }) {
   const [activeId, setActiveId] = useState('front')
   const centerImgRef = useRef(null)
 
-  const activeView = ALL_VIEWS.find((v) => v.id === activeId) || ALL_VIEWS[0]
-  const otherViews = ALL_VIEWS.filter((v) => v.id !== activeId)
+  const views = ALL_VIEWS.map((v) => {
+    const imgs = vehicle?.images
+    const key = v.id === 'left' ? 'side' : v.id
+    return imgs?.[key] ? { ...v, image: imgs[key] } : v
+  })
+  const activeView = views.find((v) => v.id === activeId) || views[0]
+  const otherViews = views.filter((v) => v.id !== activeId)
 
   // Smooth GSAP animation on view change
   useEffect(() => {
@@ -119,7 +124,7 @@ export default function ApexViewsSection({ vehicle = DEFAULT_VEHICLE }) {
           
           {/* ==================== LEFT COLUMN: VERTICAL LIST ==================== */}
           <div className="lg:col-span-3 flex flex-col gap-3 order-2 lg:order-1">
-            {ALL_VIEWS.map((view) => {
+            {views.map((view) => {
               const isActive = view.id === activeId
               const IconComp = view.icon
               return (

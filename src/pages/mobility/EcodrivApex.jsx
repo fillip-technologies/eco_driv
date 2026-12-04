@@ -9,7 +9,7 @@ import { PERSONAL_VEHICLES_MAP, DEFAULT_VEHICLE } from '../../data/personalVehic
 
 export default function EcodrivApex({ onBookTestRide, modelId }) {
   const params = useParams()
-  const activeId = (modelId || params.modelId || 'apex').toLowerCase()
+  const activeId = (modelId || params.modelId || 'eco-vx').toLowerCase()
   const vehicle = PERSONAL_VEHICLES_MAP[activeId] || DEFAULT_VEHICLE
 
   return (

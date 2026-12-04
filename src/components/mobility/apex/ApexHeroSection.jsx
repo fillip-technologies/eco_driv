@@ -6,6 +6,12 @@ import { DEFAULT_VEHICLE } from '../../../data/personalVehiclesData'
 
 export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHICLE }) {
   const containerRef = useRef(null)
+  // A model can set its own three hero stats (value / unit / label); otherwise the defaults are used
+  const [speedStat, middleStat, chargeStat] = vehicle.heroStats || [
+    { value: vehicle.topSpeed, unit: 'km/h', label: 'Top Speed' },
+    { value: vehicle.hours, unit: 'Hours', label: 'Total Hours' },
+    { value: vehicle.chargingTime, unit: 'Min', label: 'Charging Time' },
+  ]
 
   useEffect(() => {
     const el = containerRef.current
@@ -42,12 +48,24 @@ export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHI
       className="relative w-full h-screen min-h-[640px] max-h-[1080px] overflow-hidden bg-white -mt-[88px] sm:-mt-[96px]"
     >
       {/* Full-Bleed Hero Image: Starts flush from the absolute top (y=0) behind floating navbar */}
-      <img
-        src={apexHeroImg}
-        alt={`${vehicle.name} Full View Lineup`}
-        className="anim-fade absolute inset-0 top-0 left-0 w-full h-full object-cover object-top pointer-events-none"
-        loading="eager"
-      />
+      {vehicle.images?.hero ? (
+        // Product cut-out: centred on a soft studio backdrop instead of a full-bleed crop
+        <div className="anim-fade absolute inset-0 bg-gradient-to-b from-white via-[#F4F8F5] to-[#E3EFE6] flex items-center justify-center pt-24 pb-44 sm:pb-36 px-4 pointer-events-none">
+          <img
+            src={vehicle.images.hero}
+            alt={`${vehicle.name}`}
+            className="w-auto h-full max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.18)]"
+            loading="eager"
+          />
+        </div>
+      ) : (
+        <img
+          src={apexHeroImg}
+          alt={`${vehicle.name} Full View Lineup`}
+          className="anim-fade absolute inset-0 top-0 left-0 w-full h-full object-cover object-top pointer-events-none"
+          loading="eager"
+        />
+      )}
 
       {/* Floating Bottom HUD: Only km/h, Total Hours, Charging Time + Action Button */}
       <div className="anim-up absolute bottom-4 sm:bottom-8 left-0 right-0 z-20 flex justify-center px-3 sm:px-4">
@@ -63,10 +81,10 @@ export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHI
               </div>
               <div className="min-w-0">
                 <div className="text-[15px] sm:text-2xl lg:text-3xl font-black font-sans text-black tracking-tight leading-none flex items-baseline">
-                  {vehicle.topSpeed} <span className="text-[9px] sm:text-sm font-bold text-gray-800 font-sans ml-0.5">km/h</span>
+                  {speedStat.value} <span className="text-[9px] sm:text-sm font-bold text-gray-800 font-sans ml-0.5">{speedStat.unit}</span>
                 </div>
                 <div className="text-[8.5px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider text-gray-700 mt-0.5 sm:mt-1 truncate">
-                  Top Speed
+                  {speedStat.label}
                 </div>
               </div>
             </div>
@@ -80,10 +98,10 @@ export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHI
               </div>
               <div className="min-w-0">
                 <div className="text-[15px] sm:text-2xl lg:text-3xl font-black font-sans text-black tracking-tight leading-none flex items-baseline">
-                  {vehicle.hours} <span className="text-[9px] sm:text-sm font-bold text-gray-800 font-sans ml-0.5">Hours</span>
+                  {middleStat.value} <span className="text-[9px] sm:text-sm font-bold text-gray-800 font-sans ml-0.5">{middleStat.unit}</span>
                 </div>
                 <div className="text-[8.5px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider text-gray-700 mt-0.5 sm:mt-1 truncate">
-                  Total Hours
+                  {middleStat.label}
                 </div>
               </div>
             </div>
@@ -97,10 +115,10 @@ export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHI
               </div>
               <div className="min-w-0">
                 <div className="text-[15px] sm:text-2xl lg:text-3xl font-black font-sans text-black tracking-tight leading-none flex items-baseline">
-                  {vehicle.chargingTime} <span className="text-[9px] sm:text-sm font-bold text-gray-800 font-sans ml-0.5">Min</span>
+                  {chargeStat.value} <span className="text-[9px] sm:text-sm font-bold text-gray-800 font-sans ml-0.5">{chargeStat.unit}</span>
                 </div>
                 <div className="text-[8.5px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider text-gray-700 mt-0.5 sm:mt-1 truncate">
-                  Charging Time
+                  {chargeStat.label}
                 </div>
               </div>
             </div>

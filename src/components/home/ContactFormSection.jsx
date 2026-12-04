@@ -5,15 +5,16 @@ import { submitContact } from '../../lib/api'
 import formScooterImg from '../../assets/home/form-image.png'
 
 const models = [
-  { id: 'ecodriv-apex', label: 'Ecodriv Apex' },
-  { id: 'ecodriv-450', label: 'Ecodriv 450' },
+  { id: 'ecodriv-eco-vx', label: 'Eco VX' },
+  { id: 'ecodriv-eco-ex', label: 'Eco EX' },
+  { id: 'ecodriv-eco-dx', label: 'Eco DX' },
   { id: 'ecodriv-glide', label: 'Ecodriv Glide' },
 ]
 
 // showQuantity: adds a 'number of vehicles' field for bulk / business enquiries
 // image / imageAlt: picture shown beside the form (defaults to the scooter)
 export default function ContactFormSection({
-  defaultModel = 'Ecodriv Apex',
+  defaultModel = 'Eco VX',
   modelList = models,
   showQuantity = false,
   image = formScooterImg,

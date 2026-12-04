@@ -2,68 +2,21 @@ import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, X } from 'lucide-react'
 import logoImg from '../../assets/logo2.png'
-import scootyImg from '../../assets/models/scooty-1.png'
 import scooty2Img from '../../assets/models/scooty-2.png'
-import scooty3Img from '../../assets/models/scooty-3.png'
 import threeWheelerImg from '../../assets/models/3-wheeler.png'
 import formScooterImg from '../../assets/home/form-image.png'
+import { PERSONAL_VEHICLES, vehicleHref } from '../../data/personalVehiclesData'
 
-const personalVehicles = [
-  {
-    id: 'apex',
-    name: 'Ecodriv Apex',
-    tag: 'Flagship Sport',
-    isNew: true,
-    specs: '100 km/h · 157 km Range',
-    image: formScooterImg,
-    href: '/apex',
-  },
-  {
-    id: 'glide',
-    name: 'Ecodriv Glide',
-    tag: 'Comfort & Family',
-    isNew: false,
-    specs: '80 km/h · 160 km Range',
-    image: scooty3Img,
-    href: '/glide',
-  },
-  {
-    id: '450',
-    name: 'Ecodriv 450',
-    tag: 'Agile Performance',
-    isNew: false,
-    specs: '90 km/h · 150 km Range',
-    image: scootyImg,
-    href: '/450',
-  },
-  {
-    id: '250',
-    name: 'Ecodriv 250',
-    tag: 'Sport Commuter',
-    isNew: false,
-    specs: '85 km/h · 130 km Range',
-    image: scooty2Img,
-    href: '/250',
-  },
-  {
-    id: '200',
-    name: 'Ecodriv 200',
-    tag: 'Daily Classic',
-    isNew: false,
-    specs: '80 km/h · 120 km Range',
-    image: scootyImg,
-    href: '/200',
-  },
-  {
-    id: '150',
-    name: 'Ecodriv 150',
-    tag: 'Smart Urban',
-    isNew: false,
-    specs: '75 km/h · 100 km Range',
-    image: scooty3Img,
-    href: '/150',
-  },
-]
+// Built from the model data, so the menu updates when a model is added or changed there
+const personalVehicles = PERSONAL_VEHICLES.map((v) => ({
+  id: v.id,
+  name: v.name,
+  tag: v.menu?.tag || v.tag,
+  isNew: v.isNew,
+  specs: v.menu?.specs,
+  image: v.menu?.image,
+  href: vehicleHref(v),
+}))
 
 const commercial2Wheelers = [
   {
@@ -450,7 +403,7 @@ export default function Navbar({ onBookTestRide }) {
                       Personal Mobility
                     </span>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
-                      6
+                      {personalVehicles.length}
                     </span>
                   </div>
                   <ChevronDown

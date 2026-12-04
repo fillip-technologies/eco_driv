@@ -101,9 +101,16 @@ function CloseUpCard({ item }) {
 
 export default function ApexCloseUpSection({
   vehicle = DEFAULT_VEHICLE,
-  details = DETAILS,
+  details,
   subtitle,
 }) {
+  // Default detail cards use the model's own side photo when it has one
+  const closeUp = vehicle?.images?.closeUp
+  const items =
+    details ||
+    (closeUp
+      ? DETAILS.map((d) => ({ ...d, image: closeUp.image, focus: closeUp.focus?.[d.id] || d.focus }))
+      : DETAILS)
   const containerRef = useRef(null)
 
   useEffect(() => {
@@ -150,7 +157,7 @@ export default function ApexCloseUpSection({
 
         {/* Close-up grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[170px] sm:auto-rows-[220px] lg:auto-rows-[240px] gap-3 sm:gap-5">
-          {details.map((item) => (
+          {items.map((item) => (
             <CloseUpCard key={item.id} item={item} />
           ))}
         </div>

@@ -1,20 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import formScooterImg from '../../assets/home/form-image.png'
-import scootyImg from '../../assets/models/scooty-1.png'
-import scooty2Img from '../../assets/models/scooty-2.png'
-import scooty3Img from '../../assets/models/scooty-3.png'
+import { PERSONAL_VEHICLES, vehicleHref } from '../../data/personalVehiclesData'
 import threeWheelerImg from '../../assets/models/3-wheeler.png'
 
-const twoWheelers = [
-  { id: 'apex', name: 'Ecodriv Apex', image: formScooterImg, href: '/apex' },
-  { id: 'glide', name: 'Ecodriv Glide', image: scooty3Img, href: '/glide' },
-  { id: '450', name: 'Ecodriv 450', image: scootyImg, href: '/450' },
-  { id: '250', name: 'Ecodriv 250', image: scooty2Img, href: '/250' },
-  { id: '200', name: 'Ecodriv 200', image: scootyImg, href: '/200' },
-  { id: '150', name: 'Ecodriv 150', image: scooty3Img, href: '/150' },
-]
+// Built from the model data in data/personalVehiclesData.js
+const twoWheelers = PERSONAL_VEHICLES.map((v) => ({ id: v.id, name: v.name, image: v.menu?.image, href: vehicleHref(v) }))
 
 const threeWheelers = [
   { id: 'cargo-150', name: 'Ecodriv Cargo 150', image: threeWheelerImg, href: '/cargo-150' },
@@ -181,7 +172,7 @@ export default function AllModelsSection() {
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="w-full max-w-[210px] sm:max-w-[260px] md:max-w-[290px] object-contain transition-all duration-300 scale-170 sm:scale-145 -translate-y-2 sm:-translate-y-2 drop-shadow-2xl z-10 group-hover:scale-175 sm:group-hover:scale-150"
+                          className="w-full max-w-[210px] sm:max-w-[260px] md:max-w-[290px] aspect-[16/9] object-contain transition-all duration-300 scale-170 sm:scale-145 -translate-y-2 sm:-translate-y-2 drop-shadow-2xl z-10 group-hover:scale-175 sm:group-hover:scale-150"
                         />
                       </Link>
                     ) : (
@@ -189,7 +180,7 @@ export default function AllModelsSection() {
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="w-full max-w-[210px] sm:max-w-[260px] md:max-w-[290px] object-contain transition-all duration-300 scale-95 sm:scale-90 hover:scale-100 drop-shadow-sm"
+                          className="w-full max-w-[210px] sm:max-w-[260px] md:max-w-[290px] aspect-[16/9] object-contain transition-all duration-300 scale-95 sm:scale-90 hover:scale-100 drop-shadow-sm"
                         />
                       </div>
                     )}
