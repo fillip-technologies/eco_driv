@@ -6,7 +6,8 @@ import WhyEcodrivSection from '../components/home/WhyEcodrivSection'
 import PerformanceSection from '../components/home/PerformanceSection'
 import EcodrivAppSection from '../components/home/EcodrivAppSection'
 import FeaturedSliderSection from '../components/home/FeaturedSliderSection'
-import ExploreBlogsSection from '../components/home/ExploreBlogsSection'
+// Blog section temporarily disabled
+// import ExploreBlogsSection from '../components/home/ExploreBlogsSection'
 import ContactFormSection from '../components/home/ContactFormSection'
 
 export default function Home() {
@@ -20,7 +21,7 @@ export default function Home() {
       <PerformanceSection />
       <EcodrivAppSection />
       <FeaturedSliderSection />
-      <ExploreBlogsSection />
+      {/* <ExploreBlogsSection /> */}
       <ContactFormSection />
     </main>
   )

@@ -3,7 +3,7 @@ import { Package, Users, Bike, Handshake } from 'lucide-react'
 import lastMileImg from '../../../assets/commerical-mobility/commercial-last-mile.jpg'
 import passengerImg from '../../../assets/commerical-mobility/commercial-passenger.jpg'
 import fleetImg from '../../../assets/commerical-mobility/commercial-fleet.jpg'
-import enterpriseImg from '../../../assets/commerical-mobility/commercial-enterprise.jpg'
+import enterpriseImg from '../../../assets/commerical-mobility/commercial-enterprise.png'
 
 const solutions = [
   {

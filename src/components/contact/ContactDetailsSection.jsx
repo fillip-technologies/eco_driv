@@ -147,7 +147,7 @@ export default function ContactDetailsSection({ onBookTestRide }) {
                 Experience Ecodriv Live
               </h3>
               <p className="text-xs text-gray-300 font-normal mt-1 leading-relaxed">
-                Take a test ride of the flagship Eco VX or trial the Delivery 100 commercial vehicle at our showroom.
+                Take a test ride of our personal electric scooters or trial the Delivery 100 commercial vehicle at our showroom.
               </p>
             </div>
             <div className="pt-4 mt-4 border-t border-white/10">

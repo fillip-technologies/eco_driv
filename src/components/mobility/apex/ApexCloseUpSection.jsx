@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { DEFAULT_VEHICLE } from '../../../data/personalVehiclesData'
 import sideViewImg from '../../../assets/personal-mobility/view-2.png'
@@ -84,6 +84,7 @@ function CloseUpCard({ item }) {
           width: `${item.zoom * 100}%`,
           translate: `${-fx * 100}% ${-fy * 100}%`,
           transformOrigin: `${fx * 100}% ${fy * 100}%`,
+          filter: item.customFilter || undefined,
         }}
       />
 
@@ -104,12 +105,37 @@ export default function ApexCloseUpSection({
   details,
   subtitle,
 }) {
-  // Default detail cards use the model's own side photo when it has one
+  // Colour switcher: uses closeUp.byColor[id] when provided, otherwise uses each colour's side photo
   const closeUp = vehicle?.images?.closeUp
+  const colorOptions = closeUp
+    ? (vehicle?.images?.colors || []).flatMap((g) => g.colors).filter((col) => Boolean(col.image))
+    : []
+  const defaultColor = colorOptions.find((col) => col.image === closeUp?.image) || colorOptions[0]
+  const [pickedColor, setPickedColor] = useState({ vehicleId: '', colorId: '' })
+  const activeColor =
+    (pickedColor.vehicleId === vehicle?.id && colorOptions.find((col) => col.id === pickedColor.colorId)) ||
+    defaultColor
+  const colorId = activeColor?.id || 'default'
+
+  const byColorOverride = closeUp?.byColor?.[colorId]
+  const cu = closeUp
+    ? {
+        ...closeUp,
+        ...(activeColor ? { image: activeColor.image, customFilter: activeColor.customFilter } : {}),
+        ...byColorOverride,
+      }
+    : null
   const items =
     details ||
-    (closeUp
-      ? DETAILS.map((d) => ({ ...d, image: closeUp.image, focus: closeUp.focus?.[d.id] || d.focus }))
+    (cu
+      ? DETAILS.map((d) => ({
+          ...d,
+          image: cu.image,
+          customFilter: cu.customFilter,
+          focus: cu.focus?.[d.id] || closeUp.focus?.[d.id] || d.focus,
+          // optional per-part photo: { image, focus, zoom }
+          ...cu.overrides?.[d.id],
+        }))
       : DETAILS)
   const containerRef = useRef(null)
 
@@ -155,10 +181,34 @@ export default function ApexCloseUpSection({
           </p>
         </div>
 
+        {/* Colour switcher */}
+        {!details && colorOptions.length > 1 && (
+          <div className="anim-closeup flex flex-col items-center gap-2.5 mb-8">
+            <div className="flex items-center justify-center gap-3">
+              {colorOptions.map((col) => (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => setPickedColor({ vehicleId: vehicle?.id || '', colorId: col.id })}
+                  aria-label={col.name}
+                  title={col.name}
+                  className={`w-9 h-9 rounded-full border-2 cursor-pointer transition-all ${
+                    colorId === col.id ? 'ring-2 ring-offset-2 ring-[#2B9346] scale-110' : 'hover:scale-105'
+                  }`}
+                  style={{ backgroundColor: col.swatchBg, borderColor: col.swatchBorder }}
+                />
+              ))}
+            </div>
+            {activeColor?.name && (
+              <span className="text-xs font-semibold text-gray-600">{activeColor.name}</span>
+            )}
+          </div>
+        )}
+
         {/* Close-up grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[170px] sm:auto-rows-[220px] lg:auto-rows-[240px] gap-3 sm:gap-5">
           {items.map((item) => (
-            <CloseUpCard key={item.id} item={item} />
+            <CloseUpCard key={`${colorId}-${item.id}`} item={item} />
           ))}
         </div>
       </div>

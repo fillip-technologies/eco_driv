@@ -2,24 +2,24 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { PERSONAL_VEHICLES, vehicleHref } from '../../data/personalVehiclesData'
-import threeWheelerImg from '../../assets/models/3-wheeler.png'
+// import threeWheelerImg from '../../assets/models/3-wheeler.png'
 
 // Built from the model data in data/personalVehiclesData.js
 const twoWheelers = PERSONAL_VEHICLES.map((v) => ({ id: v.id, name: v.name, image: v.menu?.image, href: vehicleHref(v) }))
 
-const threeWheelers = [
-  { id: 'cargo-150', name: 'Ecodriv Cargo 150', image: threeWheelerImg, href: '/cargo-150' },
-  { id: 'cargo-200', name: 'Ecodriv Cargo 200', image: threeWheelerImg, href: '/cargo-200' },
-  { id: 'loader-250', name: 'Ecodriv Loader 250', image: threeWheelerImg, href: '/loader-250' },
-  { id: 'delivery-300', name: 'Ecodriv Delivery 300', image: threeWheelerImg, href: '/delivery-300' },
-  { id: 'auto-350', name: 'Ecodriv Auto 350', image: threeWheelerImg, href: '/cargo-150' },
-  { id: 'cargo-hd', name: 'Ecodriv Cargo HD', image: threeWheelerImg, href: '/cargo-150' },
-  { id: 'max-500', name: 'Ecodriv Max 500', image: threeWheelerImg, href: '/cargo-150' },
-]
+// const threeWheelers = [
+//   { id: 'cargo-150', name: 'Ecodriv Cargo 150', image: threeWheelerImg, href: '/cargo-150' },
+//   { id: 'cargo-200', name: 'Ecodriv Cargo 200', image: threeWheelerImg, href: '/cargo-200' },
+//   { id: 'loader-250', name: 'Ecodriv Loader 250', image: threeWheelerImg, href: '/loader-250' },
+//   { id: 'delivery-300', name: 'Ecodriv Delivery 300', image: threeWheelerImg, href: '/delivery-300' },
+//   { id: 'auto-350', name: 'Ecodriv Auto 350', image: threeWheelerImg, href: '/cargo-150' },
+//   { id: 'cargo-hd', name: 'Ecodriv Cargo HD', image: threeWheelerImg, href: '/cargo-150' },
+//   { id: 'max-500', name: 'Ecodriv Max 500', image: threeWheelerImg, href: '/cargo-150' },
+// ]
 
 export default function AllModelsSection() {
   const [category, setCategory] = useState('2w') // '2w' | '3w'
-  const currentModels = category === '2w' ? twoWheelers : threeWheelers
+  const currentModels = twoWheelers // 3 Wheelers temporarily disabled: category === '2w' ? twoWheelers : threeWheelers
   const N = currentModels.length
 
   const [activeIndex, setActiveIndex] = useState(2) // Defaults to 3rd model
@@ -89,7 +89,7 @@ export default function AllModelsSection() {
             All models
           </h2>
 
-          {/* 2-Wheelers / 3-Wheelers Switcher */}
+          {/* 2-Wheelers / 3-Wheelers Switcher: 3 Wheelers temporarily disabled
           <div className="inline-flex items-center p-1 rounded-full bg-gray-200/80 mt-4 border border-gray-300/60 shadow-inner">
             <button
               type="button"
@@ -113,7 +113,7 @@ export default function AllModelsSection() {
             >
               3 Wheelers
             </button>
-          </div>
+          </div> */}
         </div>
 
         {/* Carousel Container with Left/Right Arrows */}

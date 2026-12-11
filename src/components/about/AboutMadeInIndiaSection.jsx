@@ -1,5 +1,5 @@
 import { ShieldCheck, CloudRain, ThermometerSun, Sliders } from 'lucide-react'
-import madeInIndiaImg from '../../assets/made-in-india-manufacturing.jpg'
+import madeInIndiaImg from '../../assets/made-in-india-manufacturing.png'
 
 const points = [
   {

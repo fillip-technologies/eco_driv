@@ -1,7 +1,7 @@
 import { Package, Bike, GraduationCap } from 'lucide-react'
-import deliveryImg from '../../assets/home/use-delivery.jpg'
-import dailyImg from '../../assets/home/use-daily.jpg'
-import collegeImg from '../../assets/home/use-college.jpg'
+import deliveryImg from '../../assets/home/use-delivery.png'
+import dailyImg from '../../assets/home/use-daily.png'
+import collegeImg from '../../assets/home/use-college.png'
 
 const useCases = [
   {

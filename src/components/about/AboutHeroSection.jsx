@@ -1,11 +1,15 @@
 import { useRef, useState } from 'react'
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react'
 import aboutHeroVideo from '../../assets/about-hero.mp4'
+import { useProductHeroImage } from '../../lib/useProductHeroImage'
 
 export default function AboutHeroSection() {
   const videoRef = useRef(null)
+  const [customHeroUrl, clearCustomHeroUrl] = useProductHeroImage('about-hero')
   const [isPlaying, setIsPlaying] = useState(true)
   const [isMuted, setIsMuted] = useState(true)
+
+  const videoSrc = customHeroUrl || aboutHeroVideo
 
   const togglePlay = () => {
     if (!videoRef.current) return
@@ -25,14 +29,20 @@ export default function AboutHeroSection() {
 
   return (
     <section className="relative w-full h-[50vh] sm:h-[52vh] min-h-[340px] sm:min-h-[420px] max-h-[560px] overflow-hidden -mt-[88px] sm:-mt-[96px] bg-black">
-      {/* Half-screen edge-to-edge video */}
+      {/* Half-screen edge-to-edge video (admin-uploaded or built-in default) */}
       <video
+        key={videoSrc}
         ref={videoRef}
-        src={aboutHeroVideo}
+        src={videoSrc}
         autoPlay
-        muted
+        muted={isMuted}
         loop
         playsInline
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => {
+          if (customHeroUrl) clearCustomHeroUrl()
+        }}
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
 

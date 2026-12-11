@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
-import { Bike, CalendarCheck, MessageSquareText, CalendarDays, Sparkles, ArrowRight, Loader2 } from 'lucide-react'
-import { fetchContacts, fetchContactStats } from '../services/adminApi'
+import { Bike, CalendarCheck, MessageSquareText, CalendarDays, Sparkles, ArrowRight, Loader2, Film, Image } from 'lucide-react'
+import { fetchAdminSiteSettings, fetchContacts, fetchContactStats } from '../services/adminApi'
+import { resolveMediaUrl } from '../../lib/api'
+import defaultHeroVideo from '../../assets/home/hero-1.mp4'
 import { STATUS_STYLES, capitalize, formatDate } from '../utils/enquiry'
 import StatCard from '../components/StatCard'
 import ErrorAlert from '../components/ErrorAlert'
@@ -69,6 +71,9 @@ export default function Dashboard() {
   const { admin } = useOutletContext()
   const [stats, setStats] = useState(null)
   const [recent, setRecent] = useState({ enquiry: null, demo: null, contact: null })
+  const [heroVideo, setHeroVideo] = useState(null)
+  const [heroPreviewFallback, setHeroPreviewFallback] = useState(false)
+  const [productHeroCount, setProductHeroCount] = useState(0)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -89,8 +94,26 @@ export default function Dashboard() {
         setError(err.message)
         setRecent({ enquiry: [], demo: [], contact: [] })
       })
+
+    fetchAdminSiteSettings()
+      .then(({ heroVideo: hv, productHeroImages }) => {
+        if (cancelled) return
+        setHeroVideo(hv)
+        setProductHeroCount(Object.keys(productHeroImages || {}).length)
+      })
+      .catch(() => {})
+
     return () => { cancelled = true }
   }, [])
+
+  const heroSrc =
+    heroVideo?.source === 'upload' && heroVideo?.url && !heroPreviewFallback
+      ? resolveMediaUrl(heroVideo.url)
+      : defaultHeroVideo
+  const heroLabel =
+    heroVideo?.source === 'upload'
+      ? `Uploaded: ${heroVideo.originalName || heroVideo.filename}`
+      : 'Built-in default (hero-1.mp4)'
 
   const cards = [
     {
@@ -131,6 +154,61 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
         {cards.map((card) => <StatCard key={card.label} {...card} />)}
+      </div>
+
+      {/* Hero Media quick cards */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <section className="bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-28 sm:w-32 aspect-video rounded-xl overflow-hidden bg-black shrink-0 border border-gray-200">
+              <video
+                key={heroSrc}
+                src={heroSrc}
+                muted
+                autoPlay
+                loop
+                playsInline
+                onError={() => {
+                  if (heroSrc !== defaultHeroVideo) setHeroPreviewFallback(true)
+                }}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <Film className="w-4 h-4 text-emerald-600 shrink-0" />
+                <h3 className="font-semibold text-gray-950">Homepage Hero Video</h3>
+              </div>
+              <p className="text-xs text-gray-500 mt-1 truncate max-w-xs">{heroLabel}</p>
+            </div>
+          </div>
+          <Link
+            to="/admin/hero-video"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black text-white text-xs font-semibold hover:bg-gray-800 transition shrink-0"
+          >
+            Change Video <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </section>
+
+        <section className="bg-white border border-gray-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <Image className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-semibold text-gray-950">Product &amp; Page Heroes</h3>
+              <p className="text-xs text-gray-500 mt-1">
+                Personal, Business, About &amp; Contact · {productHeroCount} custom
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/admin/product-heroes"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black text-white text-xs font-semibold hover:bg-gray-800 transition shrink-0"
+          >
+            Manage Heroes <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </section>
       </div>
 
       <div className="grid grid-cols-1 2xl:grid-cols-3 xl:grid-cols-2 gap-6">

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ChevronDown, X } from 'lucide-react'
 import logoImg from '../../assets/logo2.png'
 import scooty2Img from '../../assets/models/scooty-2.png'
-import threeWheelerImg from '../../assets/models/3-wheeler.png'
+// import threeWheelerImg from '../../assets/models/3-wheeler.png'
 import formScooterImg from '../../assets/home/form-image.png'
 import { PERSONAL_VEHICLES, vehicleHref } from '../../data/personalVehiclesData'
 
@@ -39,44 +39,45 @@ const commercial2Wheelers = [
   },
 ]
 
-const commercial3Wheelers = [
-  {
-    id: 'comm-cargo-150',
-    name: 'Ecodriv Cargo 150',
-    tag: 'City Cargo Auto',
-    isNew: false,
-    specs: '500 kg Payload · 120 km',
-    image: threeWheelerImg,
-    href: '/cargo-150',
-  },
-  {
-    id: 'comm-cargo-200',
-    name: 'Ecodriv Cargo 200',
-    tag: 'Logistics Pro',
-    isNew: true,
-    specs: '650 kg Payload · 140 km',
-    image: threeWheelerImg,
-    href: '/cargo-200',
-  },
-  {
-    id: 'comm-loader-250',
-    name: 'Ecodriv Loader 250',
-    tag: 'Heavy Duty Loader',
-    isNew: false,
-    specs: '750 kg Payload · 150 km',
-    image: threeWheelerImg,
-    href: '/loader-250',
-  },
-  {
-    id: 'comm-delivery-300',
-    name: 'Ecodriv Delivery 300',
-    tag: 'Closed Box Van',
-    isNew: false,
-    specs: '850 kg Payload · 160 km',
-    image: threeWheelerImg,
-    href: '/delivery-300',
-  },
-]
+// 3 Wheelers: temporarily disabled
+// const commercial3Wheelers = [
+//   {
+//     id: 'comm-cargo-150',
+//     name: 'Ecodriv Cargo 150',
+//     tag: 'City Cargo Auto',
+//     isNew: false,
+//     specs: '500 kg Payload · 120 km',
+//     image: threeWheelerImg,
+//     href: '/cargo-150',
+//   },
+//   {
+//     id: 'comm-cargo-200',
+//     name: 'Ecodriv Cargo 200',
+//     tag: 'Logistics Pro',
+//     isNew: true,
+//     specs: '650 kg Payload · 140 km',
+//     image: threeWheelerImg,
+//     href: '/cargo-200',
+//   },
+//   {
+//     id: 'comm-loader-250',
+//     name: 'Ecodriv Loader 250',
+//     tag: 'Heavy Duty Loader',
+//     isNew: false,
+//     specs: '750 kg Payload · 150 km',
+//     image: threeWheelerImg,
+//     href: '/loader-250',
+//   },
+//   {
+//     id: 'comm-delivery-300',
+//     name: 'Ecodriv Delivery 300',
+//     tag: 'Closed Box Van',
+//     isNew: false,
+//     specs: '850 kg Payload · 160 km',
+//     image: threeWheelerImg,
+//     href: '/delivery-300',
+//   },
+// ]
 
 // Our Partners — temporarily disabled
 // const partnerCategories = [
@@ -234,7 +235,7 @@ export default function Navbar({ onBookTestRide }) {
                       </div>
                     </div>
 
-                    {/* 3 Wheelers (4) */}
+                    {/* 3 Wheelers: temporarily disabled
                     <div>
                       <div className="pb-1.5 mb-2 border-b border-gray-100">
                         <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-gray-700">
@@ -269,7 +270,7 @@ export default function Navbar({ onBookTestRide }) {
                           </Link>
                         ))}
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               )}
@@ -489,7 +490,7 @@ export default function Navbar({ onBookTestRide }) {
                       </div>
                     </div>
 
-                    {/* 3-Wheelers Fleet */}
+                    {/* 3-Wheelers Fleet: temporarily disabled
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-gray-700 block mb-1 px-2">
                         3 Wheelers Fleet
@@ -522,7 +523,7 @@ export default function Navbar({ onBookTestRide }) {
                           </Link>
                         ))}
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 )}
               </div>

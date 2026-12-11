@@ -1,13 +1,15 @@
 // Eco E9: data from the leaflet Ecodriv_Eco_E9_A5_Leaflet_Clean.pdf
-// No photos yet: the page uses the generic scooter renders. When photos arrive, add an
-// `images` block (hero / front / rear / side / profile / closeUp) like eco-ex.js.
-import scootyBlackImg from '../../assets/models/scooty-1.png'
-import scootyRedImg from '../../assets/models/scooty-2.png'
-import scootyBlueImg from '../../assets/models/scooty-3.png'
-import scootyWhiteImg from '../../assets/personal-mobility/view-2.png'
+// Uses the background-free cut-outs from assets/models/eco-vx/web
+import heroBannerImg from '../../assets/models/e9-banner.png'
+import vxCutoutImg from '../../assets/models/eco-vx/web/eco-vx-hero.png'
+import vxFrontImg from '../../assets/models/eco-vx/web/eco-vx-front.png'
+import vxRearImg from '../../assets/models/eco-vx/web/eco-vx-rear.png'
+import vxSideImg from '../../assets/models/eco-vx/web/eco-vx-side.png'
+import sideBlackImg from '../../assets/models/eco-vx/web/eco-vx-side-black.png'
+import sideRedImg from '../../assets/models/eco-vx/web/eco-vx-side-red.png'
+import sideSilverImg from '../../assets/models/eco-vx/web/eco-vx-side-silver.png'
 
-// Placeholder renders until real colour photos are added
-const SCALE = 'max-h-[300px] sm:max-h-[360px] lg:max-h-[400px]'
+const SIDE_SCALE = 'max-h-[240px] sm:max-h-[320px] lg:max-h-[380px]'
 
 export default {
   id: 'eco-e9',
@@ -17,17 +19,32 @@ export default {
   isNew: true,
   // Eco E9 replaced the Ecodriv Glide: keep the old links working
   redirectFrom: ['/glide', '/ecodriv-glide'],
-  menu: { image: scootyRedImg, tag: 'Ride Smart, Stay Ahead', specs: '25 km/h · Up to 80 km Range' },
+  menu: { image: vxCutoutImg, tag: 'Ride Smart, Stay Ahead', specs: '25 km/h · Up to 80 km Range' },
   images: {
+    heroBanner: heroBannerImg,
+    front: vxFrontImg,
+    rear: vxRearImg,
+    side: vxSideImg,
+    profile: vxCutoutImg,
+    closeUp: {
+      image: vxSideImg,
+      focus: {
+        shocker: [0.81, 0.64],
+        handle: [0.34, 0.08],
+        disc: [0.14, 0.8],
+        headlamp: [0.17, 0.37],
+        taillamp: [0.92, 0.37],
+        seat: [0.72, 0.3],
+      },
+    },
     colors: [
       {
-        groupLabel: 'Available in 5 Colours',
+        groupLabel: 'Available Colours',
         colors: [
-          { id: 'blue', name: 'Blue', swatchBg: '#1D6FE0', swatchBorder: '#1558B0', image: scootyBlueImg, imgScale: SCALE },
-          { id: 'silver', name: 'Silver', swatchBg: '#C0C4CA', swatchBorder: '#9CA3AF', image: scootyWhiteImg, imgScale: SCALE, customFilter: 'grayscale(1) brightness(0.92)' },
-          { id: 'black', name: 'Black', swatchBg: '#18181B', swatchBorder: '#3F3F46', image: scootyBlackImg, imgScale: SCALE },
-          { id: 'white', name: 'White', swatchBg: '#FFFFFF', swatchBorder: '#D1D5DB', image: scootyWhiteImg, imgScale: SCALE },
-          { id: 'red', name: 'Red', swatchBg: '#B91C3C', swatchBorder: '#8F1430', image: scootyRedImg, imgScale: SCALE },
+          { id: 'blue', name: 'Blue', swatchBg: '#1D6FE0', swatchBorder: '#1558B0', image: vxSideImg, imgScale: SIDE_SCALE },
+          { id: 'silver', name: 'Silver', swatchBg: '#C7CBD1', swatchBorder: '#9CA3AF', image: sideSilverImg, imgScale: SIDE_SCALE },
+          { id: 'black', name: 'Black', swatchBg: '#18181B', swatchBorder: '#3F3F46', image: sideBlackImg, imgScale: SIDE_SCALE },
+          { id: 'red', name: 'Red', swatchBg: '#A3162B', swatchBorder: '#7F1121', image: sideRedImg, imgScale: SIDE_SCALE },
         ],
       },
     ],

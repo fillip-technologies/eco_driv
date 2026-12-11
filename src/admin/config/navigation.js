@@ -1,4 +1,4 @@
-import { LayoutDashboard, Bike, CalendarCheck, MessageSquareText, Settings } from 'lucide-react'
+import { LayoutDashboard, Bike, CalendarCheck, MessageSquareText, Film, Image, Settings } from 'lucide-react'
 
 // Sidebar menu. To add a new admin section:
 //   1. create the page in src/admin/pages/
@@ -16,6 +16,13 @@ export const ADMIN_NAV = [
       { label: 'Vehicle Enquiries', to: '/admin/vehicle-enquiries', icon: Bike, badge: 'enquiry' },
       { label: 'Demo Bookings', to: '/admin/demo-bookings', icon: CalendarCheck, badge: 'demo' },
       { label: 'Contact Messages', to: '/admin/contact-messages', icon: MessageSquareText, badge: 'contact' },
+    ],
+  },
+  {
+    group: 'Website',
+    items: [
+      { label: 'Hero Video', to: '/admin/hero-video', icon: Film },
+      { label: 'Product & Page Heroes', to: '/admin/product-heroes', icon: Image },
     ],
   },
   {

@@ -3,9 +3,11 @@ import { ArrowRight, Gauge, Clock, PackageCheck } from 'lucide-react'
 import gsap from 'gsap'
 import threeWheelersHeroImg from '../../../assets/3-wheelers/3-wheelers.png'
 import { DEFAULT_COMMERCIAL_3W } from '../../../data/commercialVehiclesData'
+import { useProductHeroImage } from '../../../lib/useProductHeroImage'
 
 export default function ThreeWheelerHeroSection({ onBookTestRide, vehicle = DEFAULT_COMMERCIAL_3W }) {
   const containerRef = useRef(null)
+  const [customHeroUrl, clearCustomHeroUrl] = useProductHeroImage(vehicle?.id)
 
   useEffect(() => {
     const el = containerRef.current
@@ -43,8 +45,9 @@ export default function ThreeWheelerHeroSection({ onBookTestRide, vehicle = DEFA
     >
       {/* Full-Bleed 3-Wheelers Hero Image */}
       <img
-        src={threeWheelersHeroImg}
+        src={customHeroUrl || threeWheelersHeroImg}
         alt={`${vehicle.name} Cargo Lineup`}
+        onError={clearCustomHeroUrl}
         className="anim-fade absolute inset-0 top-0 left-0 w-full h-full object-cover object-center pointer-events-none"
         loading="eager"
       />

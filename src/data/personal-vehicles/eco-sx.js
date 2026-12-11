@@ -1,7 +1,7 @@
 // Eco SX: real photos. Specifications are the same as the Eco DX (see eco-dx.js):
 // if one changes, update the other too.
 // Images: background-free cut-outs in assets/models/eco-sx-web (made from assets/models/eco-SX)
-import heroImg from '../../assets/models/eco-sx-web/eco-sx-hero.png'
+import heroBannerImg from '../../assets/models/eco-sl-banner.png'
 import frontImg from '../../assets/models/eco-sx-web/eco-sx-front.png'
 import rearImg from '../../assets/models/eco-sx-web/eco-sx-rear.png'
 import sideBlueImg from '../../assets/models/eco-sx-web/eco-sx-side-blue.png'
@@ -20,7 +20,7 @@ export default {
   redirectFrom: ['/150', '/ecodriv-150'],
   menu: { image: sideBlueImg, specs: '25 km/h · Up to 80 km Range' },
   images: {
-    hero: heroImg,
+    heroBanner: heroBannerImg,
     front: frontImg,
     rear: rearImg,
     side: sideBlackImg,

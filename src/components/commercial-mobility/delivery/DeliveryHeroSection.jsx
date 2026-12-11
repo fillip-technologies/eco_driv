@@ -3,10 +3,12 @@ import { Play, Pause, Volume2, VolumeX, ArrowRight, Gauge, Clock, PackageCheck }
 import gsap from 'gsap'
 import deliveryVideo from '../../../assets/commerical-mobility/2-commerical-hero.mp4'
 import { DEFAULT_COMMERCIAL_2W } from '../../../data/commercialVehiclesData'
+import { useProductHeroImage } from '../../../lib/useProductHeroImage'
 
 export default function DeliveryHeroSection({ onBookTestRide, vehicle = DEFAULT_COMMERCIAL_2W }) {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
+  const [customHeroUrl, clearCustomHeroUrl] = useProductHeroImage(vehicle?.id)
   const [isPlaying, setIsPlaying] = useState(true)
   const [isMuted, setIsMuted] = useState(true)
 
@@ -60,14 +62,20 @@ export default function DeliveryHeroSection({ onBookTestRide, vehicle = DEFAULT_
       ref={containerRef}
       className="relative w-full h-screen min-h-[640px] max-h-[1080px] overflow-hidden bg-black -mt-[88px] sm:-mt-[96px]"
     >
-      {/* Full-bleed edge-to-edge Video */}
+      {/* Full-bleed edge-to-edge Video (admin-uploaded video or built-in commercial video) */}
       <video
+        key={customHeroUrl || deliveryVideo}
         ref={videoRef}
-        src={deliveryVideo}
+        src={customHeroUrl || deliveryVideo}
         autoPlay
-        muted
+        muted={isMuted}
         loop
         playsInline
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => {
+          if (customHeroUrl) clearCustomHeroUrl()
+        }}
         className="anim-fade absolute inset-0 w-full h-full object-cover"
       />
 

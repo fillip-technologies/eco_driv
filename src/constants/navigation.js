@@ -1,14 +1,15 @@
 export const SCOOTER_MODELS = [
-  {
-    id: 'eco-vx',
-    name: 'Eco VX',
-    tagline: 'Stylish · Powerful · Electric',
-    badge: 'NEW',
-    badgeColor: 'bg-brand-warp text-white',
-    topSpeed: '25 km/h',
-    range: '60–80 km',
-    description: '250 W hub motor, LFP lithium battery with Smart BMS, 3 speed modes, remote lock and reverse mode.',
-  },
+  // Eco VX temporarily hidden
+  // {
+  //   id: 'eco-vx',
+  //   name: 'Eco VX',
+  //   tagline: 'Stylish · Powerful · Electric',
+  //   badge: 'NEW',
+  //   badgeColor: 'bg-brand-warp text-white',
+  //   topSpeed: '25 km/h',
+  //   range: '60–80 km',
+  //   description: '250 W hub motor, LFP lithium battery with Smart BMS, 3 speed modes, remote lock and reverse mode.',
+  // },
   {
     id: 'eco-ex',
     name: 'Eco EX',

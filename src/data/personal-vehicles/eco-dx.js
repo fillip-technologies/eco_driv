@@ -1,6 +1,6 @@
 // Eco DX: data from the leaflet Eco_DX_A5_Front_Back_Leaflet_Full_Bleed.pdf
 // Images: background-free cut-outs in assets/models/eco-dx-web
-import heroImg from '../../assets/models/eco-dx-web/eco-dx-hero.png'
+import heroBannerImg from '../../assets/models/dx-banner.png'
 import frontImg from '../../assets/models/eco-dx-web/eco-dx-front.png'
 import rearImg from '../../assets/models/eco-dx-web/eco-dx-rear.png'
 import sideBlueImg from '../../assets/models/eco-dx-web/eco-dx-side-blue.png'
@@ -20,7 +20,7 @@ export default {
   redirectFrom: ['/200', '/ecodriv-200'],
   menu: { image: sideBlueImg, tag: 'Stylish · Smart', specs: '25 km/h · Up to 80 km Range' },
   images: {
-    hero: heroImg,
+    heroBanner: heroBannerImg,
     front: frontImg,
     rear: rearImg,
     side: sideBlueImg,

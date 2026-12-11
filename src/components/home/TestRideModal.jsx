@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { X, CheckCircle2, ArrowRight, Loader2 } from 'lucide-react'
-import { SCOOTER_MODELS } from '../../constants/navigation'
+import { PERSONAL_VEHICLES } from '../../data/personalVehiclesData'
 import { submitContact } from '../../lib/api'
 
 export default function TestRideModal({ isOpen, onClose }) {
-  const [selectedModel, setSelectedModel] = useState(SCOOTER_MODELS[0].id)
+  const [selectedModel, setSelectedModel] = useState(PERSONAL_VEHICLES[0].id)
   const [city, setCity] = useState('Bengaluru')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -37,7 +37,7 @@ export default function TestRideModal({ isOpen, onClose }) {
       return
     }
 
-    const model = SCOOTER_MODELS.find((m) => m.id === selectedModel)
+    const model = PERSONAL_VEHICLES.find((m) => m.id === selectedModel)
     setError('')
     setIsSubmitting(true)
     try {
@@ -95,8 +95,8 @@ export default function TestRideModal({ isOpen, onClose }) {
             {/* Step 1: Model Choice */}
             <div className="space-y-2">
               <label className="text-xs font-mono text-gray-600 block">Select Model</label>
-              <div className="grid grid-cols-3 gap-2">
-                {SCOOTER_MODELS.map((model) => (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {PERSONAL_VEHICLES.map((model) => (
                   <button
                     key={model.id}
                     type="button"
@@ -109,7 +109,7 @@ export default function TestRideModal({ isOpen, onClose }) {
                   >
                     <div className="font-display font-bold text-xs">{model.name}</div>
                     <div className={`text-[10px] font-mono mt-0.5 ${selectedModel === model.id ? 'text-emerald-400' : 'text-emerald-600'}`}>
-                      {model.topSpeed}
+                      {model.topSpeed} km/h
                     </div>
                   </button>
                 ))}

@@ -7,7 +7,7 @@ import Home from './pages/Home'
 import EcodrivApex from './pages/mobility/EcodrivApex'
 import { PERSONAL_VEHICLES, vehicleHref } from './data/personalVehiclesData'
 import EcodrivDelivery from './pages/commercial-mobility/EcodrivDelivery'
-import EcodrivCargo from './pages/commercial-mobility/EcodrivCargo'
+// import EcodrivCargo from './pages/commercial-mobility/EcodrivCargo'
 import ContactUs from './pages/ContactUs'
 import AboutUs from './pages/AboutUs'
 // Admin panel is loaded on demand so it doesn't add to the public site's bundle
@@ -24,7 +24,7 @@ function ScrollToTop() {
     window.scrollTo(0, 0)
   }, [pathname])
   return null
-}
+} 
 
 // Renders site chrome (navbar/footer) everywhere except the admin panel
 function PublicOnly({ children }) {
@@ -63,20 +63,21 @@ export default function App() {
           <Route path="/delivery-100" element={<Navigate to="/delivery" replace />} />
           <Route path="/ecodriv-delivery" element={<Navigate to="/delivery" replace />} />
           <Route path="/cargo-2w" element={<EcodrivDelivery modelId="cargo-2w" onBookTestRide={handleOpenTestRide} />} />
+          {/* 3 Wheelers routes: temporarily disabled */}
           <Route path="/ecodriv-cargo-2w" element={<Navigate to="/cargo-2w" replace />} />
-          <Route path="/cargo-150" element={<EcodrivCargo modelId="cargo-150" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-cargo-150" element={<Navigate to="/cargo-150" replace />} />
-          <Route path="/cargo-200" element={<EcodrivCargo modelId="cargo-200" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-cargo-200" element={<Navigate to="/cargo-200" replace />} />
-          <Route path="/loader-250" element={<EcodrivCargo modelId="loader-250" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-loader-250" element={<Navigate to="/loader-250" replace />} />
-          <Route path="/delivery-300" element={<EcodrivCargo modelId="delivery-300" onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/ecodriv-delivery-300" element={<Navigate to="/delivery-300" replace />} />
-          <Route path="/commercial-mobility/3-wheelers/:modelId" element={<EcodrivCargo onBookTestRide={handleOpenTestRide} />} />
+          {/* <Route path="/cargo-150" element={<EcodrivCargo modelId="cargo-150" onBookTestRide={handleOpenTestRide} />} /> */}
+          {/* <Route path="/ecodriv-cargo-150" element={<Navigate to="/cargo-150" replace />} /> */}
+          {/* <Route path="/cargo-200" element={<EcodrivCargo modelId="cargo-200" onBookTestRide={handleOpenTestRide} />} /> */}
+          {/* <Route path="/ecodriv-cargo-200" element={<Navigate to="/cargo-200" replace />} /> */}
+          {/* <Route path="/loader-250" element={<EcodrivCargo modelId="loader-250" onBookTestRide={handleOpenTestRide} />} /> */}
+          {/* <Route path="/ecodriv-loader-250" element={<Navigate to="/loader-250" replace />} /> */}
+          {/* <Route path="/delivery-300" element={<EcodrivCargo modelId="delivery-300" onBookTestRide={handleOpenTestRide} />} /> */}
+          {/* <Route path="/ecodriv-delivery-300" element={<Navigate to="/delivery-300" replace />} /> */}
+          {/* <Route path="/commercial-mobility/3-wheelers/:modelId" element={<EcodrivCargo onBookTestRide={handleOpenTestRide} />} /> */}
           <Route path="/commercial-mobility/2-wheelers/:modelId" element={<EcodrivDelivery onBookTestRide={handleOpenTestRide} />} />
-          <Route path="/cargo" element={<Navigate to="/cargo-150" replace />} />
-          <Route path="/3-wheelers" element={<Navigate to="/cargo-150" replace />} />
-          <Route path="/commercial-mobility/3-wheelers" element={<Navigate to="/cargo-150" replace />} />
+          {/* <Route path="/cargo" element={<Navigate to="/cargo-150" replace />} /> */}
+          {/* <Route path="/3-wheelers" element={<Navigate to="/cargo-150" replace />} /> */}
+          {/* <Route path="/commercial-mobility/3-wheelers" element={<Navigate to="/cargo-150" replace />} /> */}
           <Route path="/about" element={<AboutUs onBookTestRide={handleOpenTestRide} />} />
           <Route path="/about-us" element={<Navigate to="/about" replace />} />
           <Route path="/contact" element={<ContactUs onBookTestRide={handleOpenTestRide} />} />

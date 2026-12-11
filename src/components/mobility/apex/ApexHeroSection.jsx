@@ -3,9 +3,11 @@ import { ArrowRight, Gauge, Clock, BatteryCharging } from 'lucide-react'
 import gsap from 'gsap'
 import apexHeroImg from '../../../assets/personal-mobility/model-hero-1.png'
 import { DEFAULT_VEHICLE } from '../../../data/personalVehiclesData'
+import { useProductHeroImage } from '../../../lib/useProductHeroImage'
 
 export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHICLE }) {
   const containerRef = useRef(null)
+  const [customHeroUrl, clearCustomHeroUrl] = useProductHeroImage(vehicle?.id)
   // A model can set its own three hero stats (value / unit / label); otherwise the defaults are used
   const [speedStat, middleStat, chargeStat] = vehicle.heroStats || [
     { value: vehicle.topSpeed, unit: 'km/h', label: 'Top Speed' },
@@ -42,18 +44,37 @@ export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHI
     )
   }, [vehicle?.id])
 
+  const hasBanner = Boolean(vehicle.images?.heroBanner)
+  const bannerSrc = customHeroUrl || vehicle.images?.heroBanner
+  const cutoutSrc = customHeroUrl || vehicle.images?.hero
+
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-screen min-h-[640px] max-h-[1080px] overflow-hidden bg-white -mt-[88px] sm:-mt-[96px]"
+      className={
+        hasBanner
+          ? 'relative w-full overflow-hidden bg-white -mt-[12px] lg:-mt-[96px]'
+          : 'relative w-full h-screen min-h-[640px] max-h-[1080px] overflow-hidden bg-white -mt-[88px] sm:-mt-[96px]'
+      }
     >
-      {/* Full-Bleed Hero Image: Starts flush from the absolute top (y=0) behind floating navbar */}
-      {vehicle.images?.hero ? (
+      {/* Hero Visual: Full-bleed model banner, centered cutout on studio backdrop, or default lineup */}
+      {hasBanner ? (
+        <div className="anim-fade relative w-full aspect-[2/1] bg-white overflow-hidden">
+          <img
+            src={bannerSrc}
+            alt={`${vehicle.name}`}
+            onError={clearCustomHeroUrl}
+            className="w-full h-full object-contain pointer-events-none block"
+            loading="eager"
+          />
+        </div>
+      ) : cutoutSrc ? (
         // Product cut-out: centred on a soft studio backdrop instead of a full-bleed crop
         <div className="anim-fade absolute inset-0 bg-gradient-to-b from-white via-[#F4F8F5] to-[#E3EFE6] flex items-center justify-center pt-24 pb-44 sm:pb-36 px-4 pointer-events-none">
           <img
-            src={vehicle.images.hero}
+            src={cutoutSrc}
             alt={`${vehicle.name}`}
+            onError={clearCustomHeroUrl}
             className="w-auto h-full max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.18)]"
             loading="eager"
           />
@@ -68,7 +89,13 @@ export default function ApexHeroSection({ onBookTestRide, vehicle = DEFAULT_VEHI
       )}
 
       {/* Floating Bottom HUD: Only km/h, Total Hours, Charging Time + Action Button */}
-      <div className="anim-up absolute bottom-4 sm:bottom-8 left-0 right-0 z-20 flex justify-center px-3 sm:px-4">
+      <div
+        className={`anim-up z-20 flex justify-center px-3 sm:px-4 ${
+          hasBanner
+            ? 'relative py-4 sm:py-5 lg:py-0 lg:absolute lg:bottom-5 lg:left-0 lg:right-0'
+            : 'absolute bottom-4 sm:bottom-8 left-0 right-0'
+        }`}
+      >
         <div className="w-full max-w-4xl bg-white/95 backdrop-blur-xl border border-gray-200/90 rounded-2xl sm:rounded-full px-3.5 sm:px-8 py-3 sm:py-3.5 shadow-[0_12px_45px_rgba(0,0,0,0.1)] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
           
           {/* Metrics Row: 3 items (3-column grid on phone, flex on sm+) */}

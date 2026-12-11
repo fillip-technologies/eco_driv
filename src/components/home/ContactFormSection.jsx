@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { LocateFixed, CheckCircle2, PhoneCall, Minus, Plus, Loader2 } from 'lucide-react'
 import { submitContact } from '../../lib/api'
-import formScooterImg from '../../assets/home/form-image.png'
+import formScooterImg from '../../assets/models/eco-vx/web/eco-vx-hero.png'
 
 const models = [
-  { id: 'ecodriv-eco-vx', label: 'Eco VX' },
+  // Eco VX temporarily hidden
+  // { id: 'ecodriv-eco-vx', label: 'Eco VX' },
   { id: 'ecodriv-eco-ex', label: 'Eco EX' },
   { id: 'ecodriv-eco-dx', label: 'Eco DX' },
   { id: 'ecodriv-eco-e9', label: 'Eco E9' },
@@ -16,11 +17,11 @@ const models = [
 // showQuantity: adds a 'number of vehicles' field for bulk / business enquiries
 // image / imageAlt: picture shown beside the form (defaults to the scooter)
 export default function ContactFormSection({
-  defaultModel = 'Eco VX',
+  defaultModel = 'Eco EX',
   modelList = models,
   showQuantity = false,
   image = formScooterImg,
-  imageAlt = 'Ecodriv Electric Scooter',
+  imageAlt = 'Ecodriv Eco VX Electric Scooter',
 }) {
   const [selectedModel, setSelectedModel] = useState(defaultModel)
   const [formData, setFormData] = useState({

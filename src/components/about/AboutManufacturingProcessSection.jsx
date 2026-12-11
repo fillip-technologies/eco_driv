@@ -1,8 +1,8 @@
 import { ChevronRight } from 'lucide-react'
 import chassisImg from '../../assets/process-chassis.jpg'
 import batteryImg from '../../assets/process-battery.jpg'
-import testingImg from '../../assets/process-testing.jpg'
-import dispatchImg from '../../assets/process-dispatch.jpg'
+import testingImg from '../../assets/process-testing.png'
+import dispatchImg from '../../assets/process-dispatch.png'
 
 const processSteps = [
   {

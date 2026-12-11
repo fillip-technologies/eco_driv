@@ -1,5 +1,4 @@
 import { useParams } from 'react-router-dom'
-import BatterySwapSection from '../../components/common/BatterySwapSection'
 import ThreeWheelerHeroSection from '../../components/commercial-mobility/3-wheelers/ThreeWheelerHeroSection'
 import ThreeWheelerViewsSection from '../../components/commercial-mobility/3-wheelers/ThreeWheelerViewsSection'
 import ThreeWheelerSpecsSection from '../../components/commercial-mobility/3-wheelers/ThreeWheelerSpecsSection'
@@ -20,7 +19,6 @@ export default function EcodrivCargo({ onBookTestRide, modelId }) {
       <ThreeWheelerHeroSection vehicle={vehicle} onBookTestRide={onBookTestRide} />
       <ThreeWheelerViewsSection vehicle={vehicle} />
       <ThreeWheelerSpecsSection vehicle={vehicle} />
-      <BatterySwapSection vehicle={vehicle} variant="business" />
       <ThreeWheelerCloseUpSection vehicle={vehicle} />
       <ThreeWheelerCategoriesSection vehicle={vehicle} onBookTestRide={onBookTestRide} />
       <ThreeWheelerColorsSection vehicle={vehicle} onBookTestRide={onBookTestRide} />

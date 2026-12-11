@@ -1,6 +1,6 @@
 // Eco EX: data from the brochure Ecodriv_Eco_EX_A4_Front_Back_Full_Bleed.pdf
 // Images: background-free cut-outs in assets/models/eco-ex-web
-import heroImg from '../../assets/models/eco-ex-web/eco-ex-hero.png'
+import heroBannerImg from '../../assets/models/eco-ex.png'
 import frontImg from '../../assets/models/eco-ex-web/eco-ex-front.png'
 import rearImg from '../../assets/models/eco-ex-web/eco-ex-rear.png'
 import sideBlueImg from '../../assets/models/eco-ex-web/eco-ex-side-blue.png'
@@ -21,7 +21,7 @@ export default {
   redirectFrom: ['/450', '/ecodriv-450'],
   menu: { image: sideBlueImg, tag: 'Family E-Scooter', specs: '25 km/h · Up to 150 km Range' },
   images: {
-    hero: heroImg,
+    heroBanner: heroBannerImg,
     front: frontImg,
     rear: rearImg,
     side: sideBlueImg,

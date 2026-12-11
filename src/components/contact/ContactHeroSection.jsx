@@ -1,15 +1,19 @@
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import contactHeroImg from '../../assets/contact-hero.png'
+import { useProductHeroImage } from '../../lib/useProductHeroImage'
 
 export default function ContactHeroSection() {
+  const [customHeroUrl, clearCustomHeroUrl] = useProductHeroImage('contact-hero')
+
   return (
     <section className="relative w-full -mt-[88px] sm:-mt-[96px] pt-[104px] sm:pt-[118px] lg:pt-[128px] pb-12 sm:pb-16 lg:pb-18 bg-gray-950 overflow-hidden">
       
       {/* Background Hero Image with Enhanced Visibility */}
       <div className="absolute inset-0 z-0">
         <img
-          src={contactHeroImg}
+          src={customHeroUrl || contactHeroImg}
           alt="Ecodriv Corporate Office & Customer Support"
+          onError={clearCustomHeroUrl}
           className="w-full h-full object-cover object-right lg:object-center opacity-80 sm:opacity-85"
         />
         {/* Balanced Overlays: Dark on the left for text readability, clear on the right for scooters */}

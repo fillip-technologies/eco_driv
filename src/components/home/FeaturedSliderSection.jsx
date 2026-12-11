@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import slider1 from '../../assets/home/slider-1.png'
+import slider1 from '../../assets/home/slider-3.png'
 import slider2 from '../../assets/home/slider-2.png'
-import slider3 from '../../assets/home/slider-3.png'
+import slider3 from '../../assets/home/slider-1.png'
 
 const slides = [
   { id: 'slider-1', image: slider1, title: 'More Fast Charging' },

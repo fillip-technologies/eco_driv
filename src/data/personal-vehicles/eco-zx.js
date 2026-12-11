@@ -1,12 +1,22 @@
 // Eco ZX: data from the leaflet Eco_ZX_A5_Full_Bleed_Extended.pdf
-// No photos yet: the page uses the generic scooter renders. When photos arrive, add an
-// `images` block (hero / front / rear / side / profile / closeUp) like eco-ex.js.
-import scootyBlackImg from '../../assets/models/scooty-1.png'
-import scootyRedImg from '../../assets/models/scooty-2.png'
-import scootyWhiteImg from '../../assets/personal-mobility/view-2.png'
+// Images: background-free cut-outs in assets/models/Eco ZX
+import heroBannerImg from '../../assets/models/zx-banner.png'
+import sideWhiteImg from '../../assets/models/Eco ZX/Eco ZX 1white.png'
+import sideRedImg from '../../assets/models/Eco ZX/ECO ZX RED.png'
+import sideGreenImg from '../../assets/models/Eco ZX/ZX - Green.png'
+import sideBlackImg from '../../assets/models/Eco ZX/zx black 1.png'
+import sideGreyImg from '../../assets/models/Eco ZX/zx-grey.png'
+import frontImg from '../../assets/models/Eco ZX/Eco ZX 3 white.png'
+import rearImg from '../../assets/models/Eco ZX/Eco ZX White.png'
+import frontRedImg from '../../assets/models/Eco ZX/ECO ZX RED 3.png'
+import rearRedImg from '../../assets/models/Eco ZX/ECO ZX RED 4.png'
+import frontGreenImg from '../../assets/models/Eco ZX/zx green 1.png'
+import rearGreenImg from '../../assets/models/Eco ZX/zx reen 2.png'
+import front34BlackImg from '../../assets/models/Eco ZX/zx - black 4.png'
+import rearBlackImg from '../../assets/models/Eco ZX/zx black 3.png'
+import rearGreyImg from '../../assets/models/Eco ZX/zx - grey.png'
 
-// Placeholder renders until real colour photos are added
-const SCALE = 'max-h-[300px] sm:max-h-[360px] lg:max-h-[400px]'
+const SCALE = 'max-h-[240px] sm:max-h-[320px] lg:max-h-[380px]'
 
 export default {
   id: 'eco-zx',
@@ -16,17 +26,80 @@ export default {
   isNew: true,
   // Eco ZX replaced the Ecodriv 250: keep the old links working
   redirectFrom: ['/250', '/ecodriv-250'],
-  menu: { image: scootyBlackImg, tag: 'Power Your Next Chapter', specs: '25 km/h · Up to 150 km Range' },
+  menu: { image: sideWhiteImg, tag: 'Power Your Next Chapter', specs: '25 km/h · Up to 150 km Range' },
   images: {
+    heroBanner: heroBannerImg,
+    front: frontImg,
+    rear: rearImg,
+    side: sideWhiteImg,
+    profile: sideWhiteImg,
+    // Close-up cards: each part uses the photo that shows it best
+    // (focus = [x, y] of the image, 0-1; zoom = image width vs card width)
+    // Close-up cards: each part uses the photo that shows it best, per colour
+    // (focus = [x, y] of the image, 0-1; zoom = image width vs card width)
+    closeUp: {
+      image: sideWhiteImg,
+      focus: { shocker: [0.81, 0.65], disc: [0.1, 0.79] },
+      overrides: {
+        handle: { image: frontImg, focus: [0.5, 0.12], zoom: 1.5 },
+        headlamp: { image: frontImg, focus: [0.5, 0.45], zoom: 3.5 },
+        taillamp: { image: rearImg, focus: [0.5, 0.36], zoom: 2.2 },
+        seat: { image: rearImg, focus: [0.5, 0.27], zoom: 1.8 },
+      },
+      byColor: {
+        white: {},
+        red: {
+          image: sideRedImg,
+          focus: { shocker: [0.81, 0.63], disc: [0.1, 0.77] },
+          overrides: {
+            handle: { image: frontRedImg, focus: [0.49, 0.09], zoom: 1.5 },
+            headlamp: { image: frontRedImg, focus: [0.5, 0.47], zoom: 3.5 },
+            taillamp: { image: rearRedImg, focus: [0.5, 0.34], zoom: 2.2 },
+            seat: { image: rearRedImg, focus: [0.51, 0.25], zoom: 1.8 },
+          },
+        },
+        green: {
+          image: sideGreenImg,
+          focus: { shocker: [0.77, 0.63], disc: [0.1, 0.75] },
+          overrides: {
+            handle: { image: frontGreenImg, focus: [0.5, 0.1], zoom: 1.5 },
+            headlamp: { image: frontGreenImg, focus: [0.51, 0.51], zoom: 3.5 },
+            taillamp: { image: rearGreenImg, focus: [0.5, 0.36], zoom: 2.2 },
+            seat: { image: rearGreenImg, focus: [0.5, 0.26], zoom: 1.8 },
+          },
+        },
+        black: {
+          image: sideBlackImg,
+          focus: { shocker: [0.78, 0.62], disc: [0.1, 0.77] },
+          overrides: {
+            handle: { image: front34BlackImg, focus: [0.64, 0.19], zoom: 2 },
+            headlamp: { image: front34BlackImg, focus: [0.17, 0.48], zoom: 3.5 },
+            taillamp: { image: rearBlackImg, focus: [0.52, 0.34], zoom: 2.2 },
+            seat: { image: rearBlackImg, focus: [0.52, 0.24], zoom: 1.8 },
+          },
+        },
+        // No front-view photo for Grey yet: handlebar from the rear photo, lamp from the side
+        grey: {
+          image: sideGreyImg,
+          focus: { shocker: [0.77, 0.63], disc: [0.11, 0.77] },
+          overrides: {
+            handle: { image: rearGreyImg, focus: [0.5, 0.11], zoom: 1.5 },
+            headlamp: { image: sideGreyImg, focus: [0.13, 0.4], zoom: 4 },
+            taillamp: { image: rearGreyImg, focus: [0.5, 0.37], zoom: 2.2 },
+            seat: { image: rearGreyImg, focus: [0.49, 0.3], zoom: 1.8 },
+          },
+        },
+      },
+    },
     colors: [
       {
         groupLabel: 'Available in 5 Colours',
         colors: [
-          { id: 'green', name: 'Green', swatchBg: '#1F7A3A', swatchBorder: '#165C2B', image: scootyWhiteImg, imgScale: SCALE, customFilter: 'hue-rotate(95deg) saturate(1.2)' },
-          { id: 'brown', name: 'Brown', swatchBg: '#6B4430', swatchBorder: '#4F3122', image: scootyRedImg, imgScale: SCALE, customFilter: 'sepia(0.6) saturate(0.7) brightness(0.8)' },
-          { id: 'red', name: 'Red', swatchBg: '#C81E1E', swatchBorder: '#9B1515', image: scootyRedImg, imgScale: SCALE },
-          { id: 'black', name: 'Black', swatchBg: '#18181B', swatchBorder: '#3F3F46', image: scootyBlackImg, imgScale: SCALE },
-          { id: 'white', name: 'White', swatchBg: '#FFFFFF', swatchBorder: '#D1D5DB', image: scootyWhiteImg, imgScale: SCALE },
+          { id: 'green', name: 'Green', swatchBg: '#1F5A3A', swatchBorder: '#143F28', image: sideGreenImg, imgScale: SCALE },
+          { id: 'red', name: 'Red', swatchBg: '#8B1A2B', swatchBorder: '#65121F', image: sideRedImg, imgScale: SCALE },
+          { id: 'black', name: 'Black', swatchBg: '#18181B', swatchBorder: '#3F3F46', image: sideBlackImg, imgScale: SCALE },
+          { id: 'grey', name: 'Grey', swatchBg: '#8A8D94', swatchBorder: '#6B6E75', image: sideGreyImg, imgScale: SCALE },
+          { id: 'white', name: 'White', swatchBg: '#FFFFFF', swatchBorder: '#D1D5DB', image: sideWhiteImg, imgScale: SCALE },
         ],
       },
     ],

@@ -1,11 +1,30 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react'
-import heroVideo from '../../assets/home/hero-1.mp4'
+import defaultHeroVideo from '../../assets/home/hero-1.mp4'
+import { fetchSiteSettings, resolveMediaUrl } from '../../lib/api'
 
 export default function HeroSection() {
   const videoRef = useRef(null)
+  const [customVideoUrl, setCustomVideoUrl] = useState('')
   const [isPlaying, setIsPlaying] = useState(true)
   const [isMuted, setIsMuted] = useState(true)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchSiteSettings()
+      .then(({ heroVideo }) => {
+        if (cancelled) return
+        if (heroVideo?.source === 'upload' && heroVideo?.url) {
+          setCustomVideoUrl(resolveMediaUrl(heroVideo.url))
+        }
+      })
+      .catch(() => {
+        // Fall back to the bundled hero video if the API is unavailable
+      })
+    return () => { cancelled = true }
+  }, [])
+
+  const videoSrc = customVideoUrl || defaultHeroVideo
 
   const togglePlay = () => {
     if (!videoRef.current) return
@@ -23,12 +42,18 @@ export default function HeroSection() {
     <section className="relative w-full h-screen overflow-hidden -mt-[88px] sm:-mt-[96px]">
       {/* Full-screen background video — edge to edge */}
       <video
+        key={videoSrc}
         ref={videoRef}
-        src={heroVideo}
+        src={videoSrc}
         autoPlay
-        muted
+        muted={isMuted}
         loop
         playsInline
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => {
+          if (customVideoUrl) setCustomVideoUrl('')
+        }}
         className="absolute inset-0 w-full h-full object-cover"
       />
 

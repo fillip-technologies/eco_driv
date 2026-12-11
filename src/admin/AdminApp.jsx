@@ -5,6 +5,8 @@ import Dashboard from './pages/Dashboard'
 import VehicleEnquiries from './pages/VehicleEnquiries'
 import ContactMessages from './pages/ContactMessages'
 import DemoBookings from './pages/DemoBookings'
+import HeroVideo from './pages/HeroVideo'
+import ProductHeroes from './pages/ProductHeroes'
 import Settings from './pages/Settings'
 
 // All admin routes, mounted at /admin/* in src/App.jsx.
@@ -18,6 +20,8 @@ export default function AdminApp() {
         <Route path="vehicle-enquiries" element={<VehicleEnquiries />} />
         <Route path="demo-bookings" element={<DemoBookings />} />
         <Route path="contact-messages" element={<ContactMessages />} />
+        <Route path="hero-video" element={<HeroVideo />} />
+        <Route path="product-heroes" element={<ProductHeroes />} />
         <Route path="enquiries" element={<Navigate to="/admin/vehicle-enquiries" replace />} />
         <Route path="settings" element={<Settings />} />
       </Route>
